@@ -73,8 +73,15 @@ export default function ContactServices() {
 		const cards = cardRefs.current.filter(Boolean);
 		if (!cards.length) return;
 
-		const ctx = gsap.context(() => {
-			// Initialize card states
+		const mm = gsap.matchMedia();
+
+		mm.add({
+			isDesktop: "(min-width: 993px)",
+			isMobile: "(max-width: 992px)",
+		}, (context) => {
+			const { isMobile } = context.conditions;
+
+			// Initialize card states for pinned card swap
 			cards.forEach((card, index) => {
 				if (index === 0) {
 					gsap.set(card, { yPercent: 0, scale: 1, opacity: 1, zIndex: 1 });
@@ -83,7 +90,7 @@ export default function ContactServices() {
 				}
 			});
 
-			const scrollDistance = (cards.length - 1) * 450;
+			const scrollDistance = (cards.length - 1) * (isMobile ? 240 : 450);
 
 			// Master scrub timeline pinned to the section boundary
 			const tl = gsap.timeline({
@@ -127,7 +134,7 @@ export default function ContactServices() {
 					}, "<");
 				}
 			});
-		}, containerRef);
+		});
 
 		// Trigger recalculation after DOM settle
 		const timer = setTimeout(() => {
@@ -136,7 +143,7 @@ export default function ContactServices() {
 
 		return () => {
 			clearTimeout(timer);
-			ctx.revert();
+			mm.revert();
 		};
 	}, []);
 

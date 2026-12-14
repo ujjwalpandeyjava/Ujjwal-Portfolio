@@ -39,12 +39,27 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
 	pointer-events: none;
 	z-index: 5;
 
 	& > * {
 		pointer-events: auto;
 	}
+
+	@media (max-width: 540px) {
+		top: 14px;
+		left: 14px;
+		right: 14px;
+	}
+}
+
+.headerActions {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
 }
 
 .badge {
@@ -95,7 +110,7 @@
 
 .topHint {
 	position: absolute;
-	top: 18px;
+	bottom: 16px;
 	left: 50%;
 	transform: translateX(-50%);
 	pointer-events: none;

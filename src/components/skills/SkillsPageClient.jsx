@@ -23,12 +23,6 @@ export default function SkillsPageClient() {
 			<VantaHero 
 				title="Technical Skills Showcase"
 				subtitle="A comprehensive, deep-dive directory of modern web technologies, scalable backend architectures, database engines, and devops tooling I architect with."
-				badge={
-					<>
-						<BsGrid1X2Fill size={13} />
-						<span>Expertise &amp; Tech Matrix</span>
-					</>
-				}
 				action={
 					<Link href="/#skills" style={{ textDecoration: 'none' }}>
 						<Button

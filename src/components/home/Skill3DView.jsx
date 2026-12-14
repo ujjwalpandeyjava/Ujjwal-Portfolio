@@ -4,9 +4,9 @@ import SkillSphere from '@/components/3d/SkillSphere';
 import SkillsFilterBar from '@/components/skills/SkillsFilterBar';
 import { useBoundStore } from '@/store/useBoundStore';
 import style from '@/styles/Skill3DView.module.scss';
-import { Button } from '@mantine/core';
+import { ActionIcon, Button } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
-import { BsGearFill, BsPauseCircleFill } from 'react-icons/bs';
+import { BsInfoCircle, BsLayersFill } from 'react-icons/bs';
 
 /**
  * Skill3DView Component
@@ -72,34 +72,33 @@ export default function Skill3DView({ skillsData = [], categories: customCategor
 						<Button
 							size="xs"
 							radius="xl"
+							variant="light"
+							leftSection={<BsLayersFill size={13} />}
+							onClick={disable3D}
+							style={{
+								backgroundColor: 'rgba(37, 99, 235, 0.12)',
+								color: '#1d4ed8',
+								backdropFilter: 'blur(8px)',
+								fontWeight: 600,
+							}}
+						>
+							Switch to 2D
+						</Button>
+						<ActionIcon
+							size="md"
+							radius="xl"
 							variant="default"
-							leftSection={<BsGearFill size={13} />}
 							onClick={openPerformanceModal}
+							aria-label="Open Performance Center"
+							title="Performance Center"
 							style={{
 								backgroundColor: 'rgba(255, 255, 255, 0.85)',
 								backdropFilter: 'blur(8px)',
 								color: '#334155',
-								fontWeight: 600,
 							}}
 						>
-							Settings
-						</Button>
-						<Button
-							size="xs"
-							radius="xl"
-							color="red"
-							variant="light"
-							leftSection={<BsPauseCircleFill size={14} />}
-							onClick={disable3D}
-							style={{
-								backgroundColor: 'rgba(244, 63, 94, 0.1)',
-								color: '#e11d48',
-								backdropFilter: 'blur(8px)',
-								fontWeight: 600,
-							}}
-						>
-							Pause 3D
-						</Button>
+							<BsInfoCircle size={15} />
+						</ActionIcon>
 					</div>
 				</div>
 

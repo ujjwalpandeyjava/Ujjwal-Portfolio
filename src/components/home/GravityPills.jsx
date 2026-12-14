@@ -41,6 +41,7 @@ export default function GravityPills({
 	gravity = 0.45,
 	restitution = 0.42,
 	friction = 0.985,
+	headerActions = null,
 }) {
 	const canvasRef = useRef(null);
 	const containerRef = useRef(null);
@@ -639,10 +640,13 @@ export default function GravityPills({
 					<span>{badgeText}</span>
 				</div>
 
-				<button className={style.resetBtn} onClick={handleReset} title="Drop Again">
-					<BsArrowClockwise size={13} />
-					<span>Reset Gravity</span>
-				</button>
+				<div className={style.headerActions}>
+					<button className={style.resetBtn} onClick={handleReset} title="Drop Again">
+						<BsArrowClockwise size={13} />
+						<span>Reset Gravity</span>
+					</button>
+					{headerActions}
+				</div>
 			</div>
 
 			<div className={style.topHint}>

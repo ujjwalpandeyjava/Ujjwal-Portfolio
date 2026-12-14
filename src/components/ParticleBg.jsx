@@ -1,12 +1,15 @@
 "use client"
 
-import Particles, { initParticlesEngine } from "@tsparticles/react";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useMantineColorScheme } from '@mantine/core';
 
+const initParticles = async (engine) => {
+	await loadSlim(engine);
+};
+
 const ParticleBg = () => {
-	const [init, setInit] = useState(false);
 	const { colorScheme } = useMantineColorScheme();
 	const isDark = colorScheme === 'dark';
 
@@ -60,17 +63,11 @@ const ParticleBg = () => {
 		fullScreen: false
 	}), [isDark]);
 
-	useEffect(() => {
-		initParticlesEngine(async (engine) => {
-			await loadSlim(engine);
-		})
-			.then(() => {
-				setInit(true);
-			});
-	}, []);
-
-
-	return (init && <Particles id="tsParticles" options={options} className="particles-bg" />);
+	return (
+		<ParticlesProvider init={initParticles}>
+			<Particles id="tsParticles" options={options} className="particles-bg" />
+		</ParticlesProvider>
+	);
 };
 
 export default ParticleBg;

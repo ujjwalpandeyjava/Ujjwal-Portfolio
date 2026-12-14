@@ -15,6 +15,7 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  allowedDevOrigins: ['192.168.*.*'],
   sassOptions: {
     includePaths: [path.join(__dirname, 'src/styles')],
     additionalData: `@use "variables_utils" as *;`,

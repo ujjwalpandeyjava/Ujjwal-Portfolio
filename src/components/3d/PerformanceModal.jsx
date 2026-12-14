@@ -2,7 +2,8 @@
 import { useBoundStore } from '@/store/useBoundStore';
 import { Button, Group, Modal, Stack, Text } from '@mantine/core';
 import { useEffect, useState } from 'react';
-import { BsRobot, BsLightningChargeFill, BsEyeFill, BsPauseCircleFill } from "react-icons/bs";
+import { BsRobot, BsLightningChargeFill, BsLayersFill } from "react-icons/bs";
+import { TbCube3dSphere } from "react-icons/tb";
 
 const PerformanceModal = () => {
 	const [isHydrated, setIsHydrated] = useState(false);
@@ -117,14 +118,15 @@ const PerformanceModal = () => {
 							fontSize: '10px',
 							fontWeight: '800',
 							letterSpacing: '0.5px',
-							background: 'rgba(255, 255, 255, 0.14)',
+							background: show3D ? 'rgba(56, 189, 248, 0.25)' : 'rgba(129, 140, 248, 0.28)',
+							border: show3D ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid rgba(165, 180, 252, 0.5)',
 							padding: '5px 12px',
 							borderRadius: '20px',
 							textTransform: 'uppercase',
 							color: '#f1f5f9',
 							backdropFilter: 'blur(4px)',
 						}}>
-							{show3D ? '3D Active Mode' : 'Lightweight / 2D Mode'}
+							{show3D ? '3D Mode Active' : '2D Mode Active'}
 						</span>
 
 						<div style={{
@@ -143,16 +145,12 @@ const PerformanceModal = () => {
 						</div>
 					</Group>
 
-					<Text fw={800} style={{ fontSize: '1.4rem', lineHeight: '1.25', color: '#ffffff', marginBottom: '12px' }}>
-						{show3D 
-							? 'Want to pause the 3D model for a lighter experience?' 
-							: 'Enable interactive 3D physics & animations?'}
+					<Text fw={800} style={{ fontSize: '1.35rem', lineHeight: '1.25', color: '#ffffff', marginBottom: '10px' }}>
+						Choose Your Visual Experience
 					</Text>
 
-					<Text size="sm" style={{ color: 'rgba(255, 255, 255, 0.75)', lineHeight: '1.5' }}>
-						{show3D 
-							? 'If you experience frame drops or prefer a calmer interface, you can pause the 3D sphere anytime.'
-							: 'Unlock full real-time interactive physics, inertia drag, and 3D skill orbit in your browser.'}
+					<Text size="sm" style={{ color: 'rgba(255, 255, 255, 0.78)', lineHeight: '1.5' }}>
+						Switch between the lightweight 2D physics canvas and the interactive 3D skills sphere anytime based on your device and preference.
 					</Text>
 				</div>
 
@@ -165,74 +163,50 @@ const PerformanceModal = () => {
 					boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.05)',
 				}}>
 					<Text fw={750} size="sm" style={{ color: 'var(--text-primary)', marginBottom: '6px' }}>
-						{show3D ? 'Why pause 3D?' : 'Why enable 3D?'}
+						2D vs 3D Mode
 					</Text>
 					<Text size="xs" style={{ color: 'var(--text-secondary)', lineHeight: '1.5', fontWeight: '500' }}>
-						{show3D
-							? 'Pausing reduces GPU power usage and motion on lower-spec hardware or mobile devices.'
-							: 'Experience interactive physics with responsive cursor repulsion and kinetic inertia.'}
+						2D Mode keeps GPU usage low for smooth, battery-friendly browsing. 3D Mode unlocks the interactive WebGL skills sphere.
 					</Text>
 				</div>
 
-				{/* Action Buttons */}
+				{/* Action Buttons — identical layout, active mode highlighted by color */}
 				<Group grow gap="md" mt="xs">
-					{show3D ? (
-						<>
-							<Button
-								size="md"
-								radius="xl"
-								variant="default"
-								style={{
-									fontWeight: '600',
-								}}
-								onClick={closeModal}
-							>
-								Keep 3D Active
-							</Button>
+					<Button
+						size="md"
+						radius="xl"
+						variant={!show3D ? 'filled' : 'default'}
+						leftSection={<BsLayersFill size={15} />}
+						style={!show3D ? {
+							background: 'linear-gradient(135deg, #4338ca 0%, #6366f1 100%)',
+							color: '#ffffff',
+							fontWeight: '600',
+							boxShadow: '0 4px 14px rgba(67, 56, 202, 0.35)',
+						} : {
+							fontWeight: '600',
+						}}
+						onClick={handleDisable3D}
+					>
+						2D Mode
+					</Button>
 
-							<Button
-								size="md"
-								radius="xl"
-								leftSection={<BsPauseCircleFill size={16} />}
-								style={{
-									backgroundColor: '#ef4444',
-									fontWeight: '600',
-									boxShadow: '0 4px 12px rgba(239, 68, 68, 0.25)',
-								}}
-								onClick={handleDisable3D}
-							>
-								Pause 3D
-							</Button>
-						</>
-					) : (
-						<>
-							<Button
-								size="md"
-								radius="xl"
-								variant="default"
-								style={{
-									fontWeight: '600',
-								}}
-								onClick={closeModal}
-							>
-								Stay in 2D Mode
-							</Button>
-
-							<Button
-								size="md"
-								radius="xl"
-								leftSection={<BsEyeFill size={16} />}
-								style={{
-									background: 'linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)',
-									fontWeight: '600',
-									boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
-								}}
-								onClick={handleEnable3D}
-							>
-								Enable 3D Experience
-							</Button>
-						</>
-					)}
+					<Button
+						size="md"
+						radius="xl"
+						variant={show3D ? 'filled' : 'default'}
+						leftSection={<TbCube3dSphere size={16} />}
+						style={show3D ? {
+							background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+							color: '#ffffff',
+							fontWeight: '600',
+							boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)',
+						} : {
+							fontWeight: '600',
+						}}
+						onClick={handleEnable3D}
+					>
+						3D Mode
+					</Button>
 				</Group>
 			</Stack>
 		</Modal>
