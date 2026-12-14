@@ -47,10 +47,12 @@
 			}
 
 			img {
-				min-height: 200px;
-				width: 80%;
-				transform: translate(0, -20px);
+				width: auto;
+				max-width: 80%;
+				height: auto;
 				max-height: 200px;
+				object-fit: contain;
+				transform: translate(0, -20px);
 				animation: moveIconUpDown 20s infinite both;
 
 				&+div {
