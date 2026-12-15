@@ -1,10 +1,12 @@
 import nodemailer from 'nodemailer';
 
+const emailPort = Number(process.env.EMAIL_PORT) || 465;
+
 const transporter = nodemailer.createTransport({
 	service: 'gmail', // Simplifies config for Gmail
 	host: "smtp.gmail.com",
-	port: process.env.EMAIL_PORT,
-	secure: true, // Use SSL
+	port: emailPort,
+	secure: emailPort === 465, // Use SSL on 465, STARTTLS otherwise
 	auth: {
 		user: process.env.EMAIL_USER,
 		pass: process.env.EMAIL_PASS, // Google App Password
@@ -29,11 +31,12 @@ export const sendEmail = async ({ to, subject, html, bcc, replyTo, priority = 'n
 	if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
 		throw new Error("Mail Utility: Missing EMAIL_USER or EMAIL_PASS in environment variables.");
 	}
-	// 2. Build the email configuration object
+	// 2. Build the email configuration object (strip CR/LF from subject defensively)
+	const safeSubject = typeof subject === 'string' ? subject.replace(/[\r\n\u0000-\u001F\u007F]/g, ' ').trim() : '';
 	const mailOptions = {
 		from: `"Ujjwal Pandey" <${process.env.EMAIL_USER}>`,
 		to,
-		subject,
+		subject: safeSubject,
 		html,
 		priority, // Sets the 'X-Priority' header
 		...(bcc && { bcc }),           // Only add bcc if it exists

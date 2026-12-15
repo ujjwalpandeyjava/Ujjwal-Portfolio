@@ -60,6 +60,36 @@ const Navbar = () => {
 	);
 };
 
+const LiquidGlassBox = ({ isScrolled, borderRadius }) => {
+	const [ready, setReady] = useState(false);
+
+	useEffect(() => {
+		const id = requestAnimationFrame(() => setReady(true));
+		return () => cancelAnimationFrame(id);
+	}, []);
+
+	if (!ready) return null;
+
+	return (
+		<div className="liquidGlassLayer" aria-hidden="true">
+			<div className="liquidGlassFallback" />
+			<LiquidGlass
+				key={isScrolled ? 'floating' : 'top'}
+				borderRadius={borderRadius}
+				blur={0.4}
+				contrast={1.12}
+				brightness={1.05}
+				saturation={1.6}
+				shadowIntensity={0.18}
+				displacementScale={1.1}
+				elasticity={0.35}
+				zIndex={1}
+				className="liquidGlassSurface"
+			/>
+		</div>
+	);
+};
+
 const DesktopNav = ({ isScrolled, openModal }) => {
 	const navClassName = isScrolled ? 'desktopNav desktopNav--floating' : 'desktopNav desktopNav--top';
 	const { colorScheme, toggleColorScheme } = useMantineColorScheme();
@@ -84,20 +114,7 @@ const DesktopNav = ({ isScrolled, openModal }) => {
 				onPointerMove={handlePointerMove}
 				onPointerLeave={handlePointerLeave}
 			>
-				<div className="liquidGlassLayer" aria-hidden="true">
-					<LiquidGlass
-						borderRadius={isScrolled ? 24 : 22}
-						blur={0.4}
-						contrast={1.12}
-						brightness={1.05}
-						saturation={1.6}
-						shadowIntensity={0.18}
-						displacementScale={1.1}
-						elasticity={0.35}
-						zIndex={1}
-						className="liquidGlassSurface"
-					/>
-				</div>
+				<LiquidGlassBox isScrolled={isScrolled} borderRadius={isScrolled ? 24 : 22} />
 				<SiteLogo showText={false} />
 				<Flex align="center" gap="xs" className="desktopNavLinks">
 					{navLinks.map(({ link, label, icon: Icon, showIcon }) => (
@@ -128,20 +145,7 @@ const MobileNav = ({ isScrolled, openModal }) => {
 	return (
 		<>
 			<div className={isScrolled ? 'mobileNavHeader mobileNavHeader--floating' : 'mobileNavHeader mobileNavHeader--top'}>
-				<div className="liquidGlassLayer" aria-hidden="true">
-					<LiquidGlass
-						borderRadius={isScrolled ? 24 : 18}
-						blur={0.4}
-						contrast={1.12}
-						brightness={1.05}
-						saturation={1.6}
-						shadowIntensity={0.18}
-						displacementScale={1.1}
-						elasticity={0.35}
-						zIndex={1}
-						className="liquidGlassSurface"
-					/>
-				</div>
+				<LiquidGlassBox isScrolled={isScrolled} borderRadius={isScrolled ? 24 : 18} />
 				<SiteLogo showText={false} />
 				<div className="mobileNavActions" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
 					<ActionIcon 

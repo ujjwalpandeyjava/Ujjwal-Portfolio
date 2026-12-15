@@ -46,6 +46,14 @@ const getDevCorsHeaders = (request) => {
 	};
 };
 
+const MAX_BODY_BYTES = 16 * 1024; // 16KB hard cap to prevent JSON memory DoS
+const MIN_FORM_FILL_MS = 1200; // Minimum human fill time
+const CONTROL_CHARS_REGEX = /[\u0000-\u001F\u007F]/g;
+const MESSAGE_CONTROL_CHARS_REGEX = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+const stripHeaderControls = (val) => val.replace(CONTROL_CHARS_REGEX, ' ').replace(/\s+/g, ' ').trim();
+const stripBodyControls = (val) => val.replace(MESSAGE_CONTROL_CHARS_REGEX, '').trim();
+
 const escapeHtml = (unsafe) => {
 	if (typeof unsafe !== 'string') return '';
 	return unsafe
@@ -75,29 +83,49 @@ export async function POST(request) {
 		});
 
 	try {
-		// 1. Origin / Referer Validation (Prevent cross-site invocation abuse; allow local mobile dev origins in development)
+		// 1. Origin / Referer Validation (Prevent cross-site invocation and missing-origin direct script abuse)
 		const origin = request.headers.get('origin');
+		const referer = request.headers.get('referer');
 		const host = request.headers.get('host');
 		const isDev = process.env.NODE_ENV === 'development';
 
-		if (origin && host) {
-			if (isDev && isAllowedDevOrigin(origin)) {
-				// Allowed local / USB / emulator dev origin
-			} else {
-				try {
-					const originHost = new URL(origin).host;
-					if (originHost !== host) {
-						return json({ success: false, message: 'Forbidden request origin' }, 403);
-					}
-				} catch (_) {
-					return json({ success: false, message: 'Invalid origin header' }, 403);
+		if (!isDev) {
+			const sourceHeader = origin || referer;
+			if (!sourceHeader || !host) {
+				return json({ success: false, message: 'Forbidden request origin' }, 403);
+			}
+			try {
+				const sourceHost = new URL(sourceHeader).host;
+				if (sourceHost !== host) {
+					return json({ success: false, message: 'Forbidden request origin' }, 403);
 				}
+			} catch (_) {
+				return json({ success: false, message: 'Invalid origin header' }, 403);
+			}
+		} else if (origin && host && !isAllowedDevOrigin(origin)) {
+			try {
+				if (new URL(origin).host !== host) {
+					return json({ success: false, message: 'Forbidden request origin' }, 403);
+				}
+			} catch (_) {
+				return json({ success: false, message: 'Invalid origin header' }, 403);
 			}
 		}
 
-		// 2. IP-based Rate Limiting (Prevent mail server quota exhaustion)
+		// 2. Content-Type & Body Size Guard (Prevent large-payload memory DoS)
+		const contentType = request.headers.get('content-type') || '';
+		if (!contentType.toLowerCase().includes('application/json')) {
+			return json({ success: false, message: 'Unsupported content type' }, 415);
+		}
+
+		const contentLength = Number(request.headers.get('content-length') || 0);
+		if (contentLength > MAX_BODY_BYTES) {
+			return json({ success: false, message: 'Payload too large' }, 413);
+		}
+
+		// 3. IP-based Rate Limiting (Prevent mail server quota exhaustion)
 		const clientIp = getClientIp(request);
-		const rateLimit = checkRateLimit(clientIp, {
+		const rateLimit = checkRateLimit(`ip:${clientIp}`, {
 			limit: 5,
 			windowMs: 10 * 60 * 1000 // 5 submissions per 10 minutes per IP
 		});
@@ -113,22 +141,36 @@ export async function POST(request) {
 			);
 		}
 
-		// 3. Payload Extraction
-		const body = await request.json().catch(() => null);
-		if (!body || typeof body !== 'object') {
+		// 4. Bounded Payload Extraction
+		const rawBody = await request.text().catch(() => '');
+		if (!rawBody || Buffer.byteLength(rawBody, 'utf8') > MAX_BODY_BYTES) {
+			return json({ success: false, message: 'Payload too large or empty' }, rawBody ? 413 : 400);
+		}
+
+		let body = null;
+		try {
+			body = JSON.parse(rawBody);
+		} catch {
+			body = null;
+		}
+		if (!body || typeof body !== 'object' || Array.isArray(body)) {
 			return json({ success: false, message: 'Invalid JSON payload' }, 400);
 		}
 
-		const { name, email, message, _gotcha } = body;
+		const { name, email, message, _gotcha, _formTs } = body;
 
-		// 4. Honeypot check (Silent discard of bot submissions)
-		if (_gotcha && String(_gotcha).trim().length > 0) {
-			console.warn(`[Security] Bot honeypot triggered by IP: ${clientIp}`);
-			// Return deceptive 200 OK without triggering SMTP transport
+		// 5. Honeypot & Minimum-Fill-Time Bot Check
+		const isBotHoneypot = _gotcha && String(_gotcha).trim().length > 0;
+		const parsedTs = typeof _formTs === 'number' ? _formTs : Number(_formTs);
+		const elapsedMs = Number.isFinite(parsedTs) ? Date.now() - parsedTs : -1;
+		const isBotTiming = _formTs !== undefined && (elapsedMs < MIN_FORM_FILL_MS || elapsedMs > 24 * 60 * 60 * 1000);
+
+		if (isBotHoneypot || isBotTiming) {
+			console.warn(`[Security] Bot trap triggered by IP: ${clientIp}`);
 			return json({ success: true, message: 'Message sent successfully!' }, 200);
 		}
 
-		// 5. Input Field Presence & Type Validation
+		// 6. Input Field Presence & Type Validation
 		if (
 			typeof name !== 'string' ||
 			typeof email !== 'string' ||
@@ -137,20 +179,24 @@ export async function POST(request) {
 			return json({ success: false, message: 'Missing or invalid required fields' }, 400);
 		}
 
-		const trimmedName = name.trim();
-		const trimmedEmail = email.trim();
-		const trimmedMessage = message.trim();
+		const trimmedName = stripHeaderControls(name);
+		const trimmedEmail = stripHeaderControls(email);
+		const trimmedMessage = stripBodyControls(message);
 
 		if (!trimmedName || !trimmedEmail || !trimmedMessage) {
 			return json({ success: false, message: 'Please fill in all required fields' }, 400);
 		}
 
-		// 6. Length Bounds Validation
+		// 7. Length & Format Bounds Validation
 		if (trimmedName.length > 100 || trimmedName.length < 2) {
 			return json({ success: false, message: 'Name must be between 2 and 100 characters' }, 400);
 		}
 
-		if (trimmedEmail.length > 150 || !EMAIL_REGEX.test(trimmedEmail)) {
+		if (
+			trimmedEmail.length > 150 ||
+			trimmedEmail.includes('..') ||
+			!EMAIL_REGEX.test(trimmedEmail)
+		) {
 			return json({ success: false, message: 'Please provide a valid email address' }, 400);
 		}
 
@@ -158,16 +204,32 @@ export async function POST(request) {
 			return json({ success: false, message: 'Message must be between 5 and 3000 characters' }, 400);
 		}
 
-		// 7. HTML Encoding for Email Client Rendering
+		// 8. Secondary Per-Email Rate Limit (Defends against rotating-IP inbox flooding)
+		const emailRateLimit = checkRateLimit(`email:${trimmedEmail.toLowerCase()}`, {
+			limit: 3,
+			windowMs: 10 * 60 * 1000
+		});
+		if (!emailRateLimit.allowed) {
+			return json(
+				{
+					success: false,
+					message: `Too many submissions for this email. Please wait ${Math.ceil(emailRateLimit.retryAfterSeconds / 60)} minute(s) before trying again.`
+				},
+				429,
+				{ 'Retry-After': String(emailRateLimit.retryAfterSeconds) }
+			);
+		}
+
+		// 9. HTML Encoding for Email Body (Plain sanitized text for Subject to avoid HTML entities)
 		const safeName = escapeHtml(trimmedName);
 		const safeEmail = escapeHtml(trimmedEmail);
 		const safeMessage = escapeHtml(trimmedMessage);
 
-		// 8. SMTP Dispatch
+		// 10. SMTP Dispatch
 		const resp = await sendEmail({
 			to: [OFFICIAL_SUPPORT_EMAIL],
 			replyTo: [trimmedEmail],
-			subject: `Message from ${safeName}`,
+			subject: `Message from ${trimmedName}`,
 			html: generateSupportEmailHtml(safeName, safeEmail, safeMessage)
 		});
 

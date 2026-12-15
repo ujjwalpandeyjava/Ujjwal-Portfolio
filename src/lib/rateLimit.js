@@ -4,6 +4,7 @@
  */
 
 const tracker = new Map();
+const MAX_TRACKER_SIZE = 10000;
 
 // Periodic cleanup every 5 minutes to prevent memory leaks
 if (typeof setInterval !== 'undefined') {
@@ -32,6 +33,10 @@ export function checkRateLimit(identifier, { limit = 5, windowMs = 10 * 60 * 100
 	const existing = tracker.get(cleanId);
 
 	if (!existing || existing.resetAt <= now) {
+		if (!existing && tracker.size >= MAX_TRACKER_SIZE) {
+			const oldestKey = tracker.keys().next().value;
+			if (oldestKey !== undefined) tracker.delete(oldestKey);
+		}
 		const resetAt = now + windowMs;
 		tracker.set(cleanId, { count: 1, resetAt });
 		return {
@@ -68,17 +73,26 @@ export function checkRateLimit(identifier, { limit = 5, windowMs = 10 * 60 * 100
  * @returns {string}
  */
 export function getClientIp(request) {
-	const forwarded = request.headers.get('x-forwarded-for');
-	if (forwarded) {
-		return forwarded.split(',')[0].trim();
+	// Prefer platform-verified headers that cannot be spoofed by arbitrary X-Forwarded-For injection
+	const nfIp = request.headers.get('x-nf-client-connection-ip');
+	if (nfIp) {
+		return nfIp.trim();
+	}
+	const cfIp = request.headers.get('cf-connecting-ip');
+	if (cfIp) {
+		return cfIp.trim();
 	}
 	const realIp = request.headers.get('x-real-ip');
 	if (realIp) {
 		return realIp.trim();
 	}
-	const cfIp = request.headers.get('cf-connecting-ip');
-	if (cfIp) {
-		return cfIp.trim();
+	const forwarded = request.headers.get('x-forwarded-for');
+	if (forwarded) {
+		// Use the rightmost proxy-appended IP rather than the client-supplied leftmost entry
+		const parts = forwarded.split(',').map((ip) => ip.trim()).filter(Boolean);
+		if (parts.length > 0) {
+			return parts[parts.length - 1];
+		}
 	}
 	return '127.0.0.1';
 }

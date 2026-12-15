@@ -94,9 +94,24 @@ export default function Skills() {
 			)}
 
 			<div className={style.showcaseCtaWrapper}>
-				<Link href="/skills" className={style.showcaseCtaBtn}>
-					Explore Full Skills Showcase &amp; Directory &rarr;
+				<Link
+					href="/skills"
+					className={style.showcaseCtaBtn}
+					aria-label="Explore Full Skills Showcase and Directory"
+				>
+					<span className={style.plaqueFrame} aria-hidden="true">
+						<span className={`${style.plaquePoint} ${style.topLeft}`} />
+						<span className={`${style.plaquePoint} ${style.topRight}`} />
+						<span className={`${style.plaquePoint} ${style.bottomLeft}`} />
+						<span className={`${style.plaquePoint} ${style.bottomRight}`} />
+					</span>
+					<span className={style.plaqueTextBox}>
+						<span className={style.plaqueTextPrimary}>Explore Full Skills</span>
+						<span className={style.plaqueTextHover}>Explore Showcase &amp; Directory &rarr;</span>
+					</span>
 				</Link>
+				<span className={style.plaqueHintDefault} aria-hidden="true">Hover to reveal</span>
+				<span className={style.plaqueHintHover} aria-hidden="true">Click to open directory</span>
 			</div>
 		</div>
 	);

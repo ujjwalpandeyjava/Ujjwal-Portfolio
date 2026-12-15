@@ -75,9 +75,23 @@
 		border-radius: inherit;
 		overflow: hidden;
 		pointer-events: none;
+	}
+
+	.liquidGlassFallback {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		border-radius: inherit;
+		pointer-events: none;
 		/* Fallback frosted blur for browsers that ignore url() inside backdrop-filter */
 		backdrop-filter: blur(10px) saturate(1.4);
 		-webkit-backdrop-filter: blur(10px) saturate(1.4);
+	}
+
+	@supports (backdrop-filter: url(#liquid-glass-refraction)) {
+		.liquidGlassFallback {
+			display: none;
+		}
 	}
 
 	/* Specular reflection + translucent tint layered over @liquidglass/react */

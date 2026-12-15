@@ -4,7 +4,7 @@ import style from "@/styles/contact.module.scss";
 import { MY_EMAIL_ID } from "@/utils/Constants";
 import { HeadingUnderLine } from "@/utils/Headings";
 import { notifications } from "@mantine/notifications";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 import { SiMinutemailer } from "react-icons/si";
@@ -13,6 +13,11 @@ const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-
 
 export default function ContactMe({ showHeading = true, showIntro = true, showDecor = true }) {
 	const [pending, setPending] = useState(false);
+	const formMountedAtRef = useRef(0);
+
+	useEffect(() => {
+		formMountedAtRef.current = Date.now();
+	}, []);
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -42,7 +47,7 @@ export default function ContactMe({ showHeading = true, showIntro = true, showDe
 			return;
 		}
 
-		if (!EMAIL_REGEX.test(email)) {
+		if (email.length > 150 || email.includes('..') || !EMAIL_REGEX.test(email)) {
 			notifications.show({
 				title: 'Invalid Email',
 				message: 'Please enter a valid email address.',
@@ -65,7 +70,10 @@ export default function ContactMe({ showHeading = true, showIntro = true, showDe
 			const res = await fetch("/api/contact", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(formData),
+				body: JSON.stringify({
+					...formData,
+					_formTs: formMountedAtRef.current,
+				}),
 			});
 
 			const data = await res.json().catch(() => ({}));
@@ -77,6 +85,7 @@ export default function ContactMe({ showHeading = true, showIntro = true, showDe
 					color: 'green',
 				});
 				form.reset();
+				formMountedAtRef.current = Date.now();
 			} else {
 				notifications.show({
 					title: 'Submission Failed',
