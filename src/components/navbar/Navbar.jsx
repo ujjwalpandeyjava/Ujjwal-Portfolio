@@ -1,5 +1,6 @@
 'use client';
 
+import { LiquidGlass } from '@liquidglass/react';
 import { navLinks } from '@/utils/Constants';
 import DonateUs from '@/components/DonateUs';
 import SiteLogo from '@/components/navbar/SiteLogo';
@@ -63,10 +64,41 @@ const DesktopNav = ({ isScrolled, openModal }) => {
 	const navClassName = isScrolled ? 'desktopNav desktopNav--floating' : 'desktopNav desktopNav--top';
 	const { colorScheme, toggleColorScheme } = useMantineColorScheme();
 
+	const handlePointerMove = (e) => {
+		const rect = e.currentTarget.getBoundingClientRect();
+		const x = ((e.clientX - rect.left) / rect.width) * 100;
+		const y = ((e.clientY - rect.top) / rect.height) * 100;
+		e.currentTarget.style.setProperty('--glass-mx', `${x.toFixed(1)}%`);
+		e.currentTarget.style.setProperty('--glass-my', `${y.toFixed(1)}%`);
+	};
+
+	const handlePointerLeave = (e) => {
+		e.currentTarget.style.setProperty('--glass-mx', '50%');
+		e.currentTarget.style.setProperty('--glass-my', '0%');
+	};
+
 	return (
 		<div className="desktopNavShell">
-			<div className={navClassName}>
-				<SiteLogo />
+			<div
+				className={navClassName}
+				onPointerMove={handlePointerMove}
+				onPointerLeave={handlePointerLeave}
+			>
+				<div className="liquidGlassLayer" aria-hidden="true">
+					<LiquidGlass
+						borderRadius={isScrolled ? 24 : 22}
+						blur={0.4}
+						contrast={1.12}
+						brightness={1.05}
+						saturation={1.6}
+						shadowIntensity={0.18}
+						displacementScale={1.1}
+						elasticity={0.35}
+						zIndex={1}
+						className="liquidGlassSurface"
+					/>
+				</div>
+				<SiteLogo showText={false} />
 				<Flex align="center" gap="xs" className="desktopNavLinks">
 					{navLinks.map(({ link, label, icon: Icon, showIcon }) => (
 						showIcon && <Link key={link} href={link} className="navLink" prefetch={true}>
@@ -96,7 +128,21 @@ const MobileNav = ({ isScrolled, openModal }) => {
 	return (
 		<>
 			<div className={isScrolled ? 'mobileNavHeader mobileNavHeader--floating' : 'mobileNavHeader mobileNavHeader--top'}>
-				<SiteLogo />
+				<div className="liquidGlassLayer" aria-hidden="true">
+					<LiquidGlass
+						borderRadius={isScrolled ? 24 : 18}
+						blur={0.4}
+						contrast={1.12}
+						brightness={1.05}
+						saturation={1.6}
+						shadowIntensity={0.18}
+						displacementScale={1.1}
+						elasticity={0.35}
+						zIndex={1}
+						className="liquidGlassSurface"
+					/>
+				</div>
+				<SiteLogo showText={false} />
 				<div className="mobileNavActions" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
 					<ActionIcon 
 						variant="default" 

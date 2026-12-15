@@ -5,6 +5,47 @@ import { NextResponse } from 'next/server';
 
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
+const isPrivateIpv4 = (hostname) => {
+	if (hostname === '127.0.0.1' || hostname === '0.0.0.0') return true;
+	const parts = hostname.split('.').map(Number);
+	if (parts.length !== 4 || parts.some((n) => Number.isNaN(n) || n < 0 || n > 255)) {
+		return false;
+	}
+	const [a, b] = parts;
+	return a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31);
+};
+
+const isAllowedDevOrigin = (origin) => {
+	if (!origin || origin === 'null') return true;
+	try {
+		const url = new URL(origin);
+		if (['capacitor:', 'ionic:', 'exp:', 'exps:', 'file:'].includes(url.protocol)) {
+			return true;
+		}
+		const hostname = url.hostname.toLowerCase();
+		return (
+			hostname === 'localhost' ||
+			hostname.endsWith('.localhost') ||
+			hostname.endsWith('.local') ||
+			isPrivateIpv4(hostname)
+		);
+	} catch {
+		return false;
+	}
+};
+
+const getDevCorsHeaders = (request) => {
+	if (process.env.NODE_ENV !== 'development') return {};
+	const origin = request.headers.get('origin');
+	if (!origin || !isAllowedDevOrigin(origin)) return {};
+	return {
+		'Access-Control-Allow-Origin': origin === 'null' ? '*' : origin,
+		'Access-Control-Allow-Methods': 'POST, OPTIONS',
+		'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+		'Vary': 'Origin',
+	};
+};
+
 const escapeHtml = (unsafe) => {
 	if (typeof unsafe !== 'string') return '';
 	return unsafe
@@ -15,31 +56,42 @@ const escapeHtml = (unsafe) => {
 		.replace(/'/g, "&#039;");
 };
 
+export async function OPTIONS(request) {
+	const corsHeaders = getDevCorsHeaders(request);
+	return new NextResponse(null, { status: 204, headers: corsHeaders });
+}
+
 /**
  * Handle POST requests for the contact form with defensive validation,
  * rate limiting, bot trapping, and information-leak prevention.
  * @param {Request} request
  */
 export async function POST(request) {
+	const corsHeaders = getDevCorsHeaders(request);
+	const json = (payload, status, extraHeaders = {}) =>
+		NextResponse.json(payload, {
+			status,
+			headers: { ...corsHeaders, ...extraHeaders },
+		});
+
 	try {
-		// 1. Origin / Referer Validation (Prevent cross-site invocation abuse)
+		// 1. Origin / Referer Validation (Prevent cross-site invocation abuse; allow local mobile dev origins in development)
 		const origin = request.headers.get('origin');
 		const host = request.headers.get('host');
+		const isDev = process.env.NODE_ENV === 'development';
 
 		if (origin && host) {
-			try {
-				const originHost = new URL(origin).host;
-				if (originHost !== host) {
-					return NextResponse.json(
-						{ success: false, message: 'Forbidden request origin' },
-						{ status: 403 }
-					);
+			if (isDev && isAllowedDevOrigin(origin)) {
+				// Allowed local / USB / emulator dev origin
+			} else {
+				try {
+					const originHost = new URL(origin).host;
+					if (originHost !== host) {
+						return json({ success: false, message: 'Forbidden request origin' }, 403);
+					}
+				} catch (_) {
+					return json({ success: false, message: 'Invalid origin header' }, 403);
 				}
-			} catch (_) {
-				return NextResponse.json(
-					{ success: false, message: 'Invalid origin header' },
-					{ status: 403 }
-				);
 			}
 		}
 
@@ -51,27 +103,20 @@ export async function POST(request) {
 		});
 
 		if (!rateLimit.allowed) {
-			return NextResponse.json(
+			return json(
 				{
 					success: false,
 					message: `Too many submissions. Please wait ${Math.ceil(rateLimit.retryAfterSeconds / 60)} minute(s) before trying again.`
 				},
-				{
-					status: 429,
-					headers: {
-						'Retry-After': String(rateLimit.retryAfterSeconds)
-					}
-				}
+				429,
+				{ 'Retry-After': String(rateLimit.retryAfterSeconds) }
 			);
 		}
 
 		// 3. Payload Extraction
 		const body = await request.json().catch(() => null);
 		if (!body || typeof body !== 'object') {
-			return NextResponse.json(
-				{ success: false, message: 'Invalid JSON payload' },
-				{ status: 400 }
-			);
+			return json({ success: false, message: 'Invalid JSON payload' }, 400);
 		}
 
 		const { name, email, message, _gotcha } = body;
@@ -80,10 +125,7 @@ export async function POST(request) {
 		if (_gotcha && String(_gotcha).trim().length > 0) {
 			console.warn(`[Security] Bot honeypot triggered by IP: ${clientIp}`);
 			// Return deceptive 200 OK without triggering SMTP transport
-			return NextResponse.json({
-				success: true,
-				message: 'Message sent successfully!'
-			});
+			return json({ success: true, message: 'Message sent successfully!' }, 200);
 		}
 
 		// 5. Input Field Presence & Type Validation
@@ -92,10 +134,7 @@ export async function POST(request) {
 			typeof email !== 'string' ||
 			typeof message !== 'string'
 		) {
-			return NextResponse.json(
-				{ success: false, message: 'Missing or invalid required fields' },
-				{ status: 400 }
-			);
+			return json({ success: false, message: 'Missing or invalid required fields' }, 400);
 		}
 
 		const trimmedName = name.trim();
@@ -103,32 +142,20 @@ export async function POST(request) {
 		const trimmedMessage = message.trim();
 
 		if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-			return NextResponse.json(
-				{ success: false, message: 'Please fill in all required fields' },
-				{ status: 400 }
-			);
+			return json({ success: false, message: 'Please fill in all required fields' }, 400);
 		}
 
 		// 6. Length Bounds Validation
 		if (trimmedName.length > 100 || trimmedName.length < 2) {
-			return NextResponse.json(
-				{ success: false, message: 'Name must be between 2 and 100 characters' },
-				{ status: 400 }
-			);
+			return json({ success: false, message: 'Name must be between 2 and 100 characters' }, 400);
 		}
 
 		if (trimmedEmail.length > 150 || !EMAIL_REGEX.test(trimmedEmail)) {
-			return NextResponse.json(
-				{ success: false, message: 'Please provide a valid email address' },
-				{ status: 400 }
-			);
+			return json({ success: false, message: 'Please provide a valid email address' }, 400);
 		}
 
 		if (trimmedMessage.length > 3000 || trimmedMessage.length < 5) {
-			return NextResponse.json(
-				{ success: false, message: 'Message must be between 5 and 3000 characters' },
-				{ status: 400 }
-			);
+			return json({ success: false, message: 'Message must be between 5 and 3000 characters' }, 400);
 		}
 
 		// 7. HTML Encoding for Email Client Rendering
@@ -147,28 +174,25 @@ export async function POST(request) {
 		if (!resp.success) {
 			// Log real error internally; NEVER leak SMTP provider exceptions to the client
 			console.error(`[Contact API Error] SMTP failure for ${trimmedEmail}:`, resp.messageId);
-			return NextResponse.json(
+			return json(
 				{
 					success: false,
 					message: 'Failed to send message. Please try again later or contact me directly.'
 				},
-				{ status: 500 }
+				500
 			);
 		}
 
-		return NextResponse.json({
-			success: true,
-			message: 'Message sent successfully!'
-		}, { status: 200 });
+		return json({ success: true, message: 'Message sent successfully!' }, 200);
 
 	} catch (error) {
 		console.error('[Contact API Fatal Error]:', error);
-		return NextResponse.json(
+		return json(
 			{
 				success: false,
 				message: 'An unexpected server error occurred. Please try again later.'
 			},
-			{ status: 500 }
+			500
 		);
 	}
 }

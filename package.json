@@ -12,9 +12,11 @@
     "start": "next start",
     "start:port": "next start -p 3101",
     "lint": "eslint .",
+    "usb:reverse": "node scripts/usb-tunnel.mjs",
     "clean": "rimraf .next node_modules"
   },
   "dependencies": {
+    "@liquidglass/react": "^0.1.3",
     "@mantine/core": "^9.9.1",
     "@mantine/hooks": "^9.9.1",
     "@mantine/notifications": "^9.9.1",

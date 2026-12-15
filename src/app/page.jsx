@@ -2,9 +2,11 @@
 
 import ContactMe from '@/components/contact/ContactMe';
 import AboutMe from '@/components/home/aboutMe';
+import GlassIntroSection from '@/components/home/GlassIntroSection';
 import Hero from '@/components/home/hero';
 import Skills, { skillsData } from '@/components/home/skills';
-import WhatICanDo from '@/components/home/whatICanDo';
+// import WhatICanDo from '@/components/home/whatICanDo';
+import Journey from '@/components/home/Journey';
 import ContactServices from '@/components/home/ContactServices';
 import SkillsMarquee from '@/components/home/SkillsMarquee';
 import { Space } from '@mantine/core';
@@ -14,13 +16,16 @@ import PerformanceModal from '@/components/3d/PerformanceModal';
 export default function Home() {
   return (
     <div id='main'>
+      <GlassIntroSection />
       <Hero />
       <SkillsMarquee direction={true} skills={skillsData} />
       <AboutMe />
       <SkillsMarquee direction={false} skills={skillsData} />
-      <ContactServices />
+      <Space h={60} />
+      {/* <WhatICanDo /> */}
+      <Journey />
       <Space h={30} />
-      <WhatICanDo />
+      <ContactServices />
       <Space h={30} />
       <Skills />
       <Space h={30} />

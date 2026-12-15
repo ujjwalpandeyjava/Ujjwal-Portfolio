@@ -1,15 +1,13 @@
 'use client';
 
-import VantaHero from '@/components/3d/VantaHero';
+import ParticleBg from '@/components/ParticleBg';
 import SkillShowcase from '@/components/home/SkillShowcase';
 import { categories, skillsData } from '@/components/home/skills';
 import SkillsMarquee from '@/components/home/SkillsMarquee';
 import SkillsFilterBar from '@/components/skills/SkillsFilterBar';
 import style from '@/styles/SkillsPage.module.scss';
-import { Button, Container, Space } from '@mantine/core';
-import Link from 'next/link';
+import { Container, Space } from '@mantine/core';
 import { useState } from 'react';
-import { BsArrowLeft, BsGrid1X2Fill } from 'react-icons/bs';
 
 /**
  * SkillsPageClient Component
@@ -20,28 +18,15 @@ export default function SkillsPageClient() {
 
 	return (
 		<div className={style.pageContainer}>
-			<VantaHero 
-				title="Technical Skills Showcase"
-				subtitle="A comprehensive, deep-dive directory of modern web technologies, scalable backend architectures, database engines, and devops tooling I architect with."
-				action={
-					<Link href="/#skills" style={{ textDecoration: 'none' }}>
-						<Button
-							size="sm"
-							radius="xl"
-							variant="default"
-							leftSection={<BsArrowLeft size={14} />}
-							style={{
-								backgroundColor: 'rgba(255, 255, 255, 0.15)',
-								backdropFilter: 'blur(8px)',
-								color: '#ffffff',
-								borderColor: 'rgba(255, 255, 255, 0.3)',
-							}}
-						>
-							Interactive 3D Cosmos
-						</Button>
-					</Link>
-				}
-			/>
+			<div className={style.skillsHero}>
+				<ParticleBg />
+				<div className={style.skillsHeroContent}>
+					<h1 className={style.heroTitle}>Technical Skills Showcase</h1>
+					<p className={style.heroSubtitle}>
+						A comprehensive, deep-dive directory of modern web technologies, scalable backend architectures, database engines, and devops tooling I architect with.
+					</p>
+				</div>
+			</div>
 
 			<Space h={30} />
 			<SkillsMarquee direction={true} skills={skillsData} />

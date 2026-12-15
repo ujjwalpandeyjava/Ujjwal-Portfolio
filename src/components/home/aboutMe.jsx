@@ -37,7 +37,7 @@ export default function AboutMe() {
 
 			<div className={css.profileBlock}>
 				<div className={css.paperIcon}>
-					<Image src="/professional-portrait.jpeg" alt="Professional Portrait of Ujjwal Pandey in Modern Office" fill sizes="(max-width: 768px) 160px, 180px" loading="eager" />
+					<Image src="/about-me.jpg" alt="Portrait of Ujjwal Pandey" fill sizes="(max-width: 768px) 160px, 180px" loading="eager" />
 				</div>
 				<div className={css.someDetails}>
 					<span className={css.myName}>Hi, I&apos;m Ujjwal Pandey!</span>
