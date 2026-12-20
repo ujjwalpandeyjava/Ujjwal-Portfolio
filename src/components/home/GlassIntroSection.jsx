@@ -37,9 +37,10 @@ export default function GlassIntroSection() {
 						<div className={style.leftSection}>
 							<span className={style.greeting}>Hi there, I&apos;m</span>
 							<h1 className={style.name}>Ujjwal Pandey</h1>
-							<span className={style.role}>Full Stack &amp; AI Engineer</span>
+							<span className={style.role}>Senior Software Engineer</span>
 							<p className={style.subDetail}>
 								5+ years architecting enterprise web apps, microservices, and intelligent AI systems.
+								<span className={style.techLine}>Java · Spring Boot · Next.js · Full-Stack Systems · Applied AI</span>
 							</p>
 						</div>
 

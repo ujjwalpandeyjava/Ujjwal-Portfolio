@@ -290,6 +290,11 @@
 	margin-top: 0.2rem;
 }
 
+.techLine {
+	display: block;
+	margin-top: 0.55rem;
+}
+
 :global(:root[data-mantine-color-scheme="dark"]) {
 	.bgLayer {
 		.bgBlurImage {

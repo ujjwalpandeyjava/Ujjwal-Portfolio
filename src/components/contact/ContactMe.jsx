@@ -148,17 +148,10 @@ export default function ContactMe({ showHeading = true, showIntro = true, showDe
 							</div>
 						</div>
 						<div className={style.infoItem}>
-							<div className={style.iconCircle}><MdPhone /></div>
-							<div className={style.infoText}>
-								<span>Phone</span>
-								<a href="tel:+918375990500">+91 8375990500</a>
-							</div>
-						</div>
-						<div className={style.infoItem}>
 							<div className={style.iconCircle}><MdLocationOn /></div>
 							<div className={style.infoText}>
 								<span>Location</span>
-								<p>Devli, New Delhi, India, 110080</p>
+								<p>New Delhi, India</p>
 							</div>
 						</div>
 					</div>

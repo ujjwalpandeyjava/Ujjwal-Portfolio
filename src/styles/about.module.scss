@@ -1,200 +1,90 @@
 @use "./variables_utils" as *;
 
 .aboutMeCSS {
-	background-color: transparent;
 	max-width: 1200px;
 	margin: 5rem auto 0;
 	padding: 1rem;
+}
 
-	// --- 1. Profile Image ---
+.profileBlock {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+	align-items: center;
+	gap: clamp(2rem, 6vw, 5.5rem);
+	margin: 2rem 0 4.5rem;
+}
 
-	.profileBlock {
-		display: flex;
-		flex-direction: row-reverse;
-		align-items: center;
-		justify-content: center;
-		gap: 2rem;
-		margin-bottom: 3rem;
+.copy { max-width: 720px; }
+.eyebrow { margin: 0 0 0.8rem; color: var(--accent-color); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.16em; }
+.copy h2 { margin: 0; color: var(--text-primary); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.045em; }
+.bio { max-width: 66ch; margin: 1.25rem 0 1.75rem; color: var(--text-secondary); font-size: 1rem; line-height: 1.8; }
+.bio a { color: var(--accent-color); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-		// Mobile Responsive: Stack them again on small screens
-		@media (max-width: 768px) {
-			flex-direction: column;
-			text-align: center;
-		}
+.facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-top: 1px solid var(--card-border);
+	margin-bottom: 1.4rem;
+}
+.facts div { display: grid; gap: 0.35rem; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--card-border); }
+.facts span { color: var(--text-secondary); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.facts strong { color: var(--text-primary); font-size: 0.92rem; line-height: 1.4; }
+.emailLink {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-height: 2.75rem;
+	width: 10.5rem;
+	padding: 0.55rem 0.9rem;
+	border: 1px solid var(--accent-color);
+	border-radius: 4px;
+	background: var(--accent-color);
+	color: #fff;
+	font-weight: 650;
+	text-decoration: none;
+	box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+	transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.emailIcon { position: absolute; left: 0.85rem; color: #ea4335; font-size: 0.95rem; opacity: 0; transition: opacity 180ms ease; }
+.emailLabel, .touchLabel { white-space: nowrap; transition: opacity 160ms ease, transform 200ms ease; }
+.emailLabel { position: absolute; left: 2.35rem; opacity: 0; transform: translateX(-5px); pointer-events: none; }
+.touchLabel { position: absolute; left: 2.35rem; pointer-events: none; }
+.arrowIcon { position: absolute; left: 0.85rem; opacity: 1; color: var(--accent-color); font-size: 0.85rem; transition: transform 260ms ease; }
+.emailLink:hover, .emailLink:focus-visible { border-color: var(--accent-color); background: var(--card-bg); color: var(--accent-color); box-shadow: 0 9px 20px rgba(37, 99, 235, 0.2); transform: translateY(-2px); }
+.emailLink:hover .emailLabel, .emailLink:focus-visible .emailLabel { opacity: 1; transform: translateX(0); }
+.emailLink:hover .touchLabel, .emailLink:focus-visible .touchLabel { opacity: 0; transform: translateX(0.3rem); }
+.emailLink:hover .arrowIcon, .emailLink:focus-visible .arrowIcon { transform: translateX(7.75rem); color: var(--accent-color); }
+.emailLink:hover .emailIcon, .emailLink:focus-visible .emailIcon { opacity: 1; }
+.emailLink:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 
-		// --- Profile Image ---
-		.paperIcon {
-			flex-shrink: 0; // Prevents image from getting squashed
-			position: relative;
-			width: clamp(225px, 18vw, 190px);
-			aspect-ratio: 1 / 1;
-			border-radius: 50%;
-			display: grid;
-			place-items: center;
-			padding: 6px;
-			background: var(--profile-gradient, linear-gradient(145deg, #dbeafe 0%, #eff6ff 55%, #bfdbfe 100%));
-			border: 1px solid var(--profile-border, rgba(37, 99, 235, 0.12));
-			box-shadow: 0 20px 45px var(--profile-shadow, rgba(37, 99, 235, 0.18));
-			transition: transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease;
-			overflow: hidden;
+.portraitFrame { position: relative; min-height: 420px; overflow: hidden; background: var(--card-bg); }
+.portrait { object-fit: cover; object-position: center 35%; }
+.portraitCaption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 2.5rem 1.25rem 1.1rem; color: #fff; background: linear-gradient(transparent, rgba(8, 15, 30, 0.82)); }
+.portraitCaption span:first-child { font-size: 1.05rem; font-weight: 750; }
+.portraitCaption span:last-child { font-size: 0.8rem; opacity: 0.82; }
 
-			img {
-				height: 100%;
-				width: 100%;
-				object-fit: cover;
-				object-position: center top;
-				border-radius: 50%;
-			}
+.interests { padding-top: 1.75rem; border-top: 1px solid var(--card-border); }
+.interestsHeader { margin-bottom: 1.3rem; }
+.interestsHeader .eyebrow { margin-bottom: 0.4rem; }
+.interestsHeader h3 { margin: 0; color: var(--text-primary); font-size: clamp(1.4rem, 2.5vw, 2rem); }
+.interestGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+.interestItem { display: grid; grid-template-columns: 2.2rem 1.5rem minmax(0, 1fr); gap: 0.8rem; align-items: start; padding: 1.2rem 0; border-top: 1px solid var(--card-border); }
+.interestIndex { padding-top: 0.15rem; color: var(--text-secondary); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.interestIcon { padding-top: 0.15rem; color: var(--accent-color); font-size: 1.1rem; }
+.interestItem h4 { margin: 0 0 0.3rem; color: var(--text-primary); font-size: 1rem; }
+.interestItem p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; }
 
-			&:hover {
-				transform: translateY(-2px) scale(1.03);
-				box-shadow: 0 24px 54px var(--profile-shadow-hover, rgba(37, 99, 235, 0.24));
-				border-color: var(--profile-border-hover, rgba(37, 99, 235, 0.24));
-			}
-		}
+.aboutMeCSS { margin-bottom: 2.75rem; }
 
-		// --- Bio Text ---
-		.someDetails {
-			font-weight: 400;
-			font-size: 1.05rem;
-			line-height: 1.85;
-			color: var(--text-primary);
-			max-width: 600px; // Keeps line length readable
+@media (max-width: 760px) {
+	.profileBlock { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+	.portraitFrame { min-height: 340px; grid-row: 1; }
+	.interestGrid { grid-template-columns: 1fr; }
+}
 
-			.myName {
-				font-size: 1.3rem;
-				color: var(--accent-color);
-				font-weight: 800;
-				display: block; // Makes the name title stand out
-				margin-bottom: 0.5rem;
-			}
-
-			// Remove the big drop cap if it looks weird side-by-side
-			// Or keep it if you prefer that style
-		}
-	}
-
-	// --- 3. Split Layout Container ---
-	.otherDetails {
-		display: flex;
-		flex-direction: column; // Stack on mobile
-		gap: 3rem;
-		padding: 2rem 0;
-
-		// Desktop: Side by Side
-		@media (min-width: 768px) {
-			flex-direction: row;
-			align-items: flex-start;
-			justify-content: space-between;
-			gap: 4rem;
-		}
-
-		// --- Left Column: Personal Details ---
-		.personalDetails {
-			flex: 1;
-			width: 100%;
-
-			table {
-				width: 100%;
-				table-layout: fixed;
-				border-collapse: separate;
-				border-spacing: 0 12px;
-
-				td {
-					padding-bottom: 6px;
-					vertical-align: top;
-				}
-
-				.label {
-					font-weight: 600;
-					color: var(--accent-color);
-					width: 120px;
-					padding-right: 20px;
-				}
-
-				.value {
-					color: var(--text-secondary);
-					word-break: break-all;
-
-					a {
-						color: var(--accent-color);
-						text-decoration: none;
-						font-weight: 500;
-
-						&:hover {
-							text-decoration: underline;
-						}
-					}
-				}
-			}
-		}
-
-		// --- Right Column: Interests ---
-		.myInterest {
-			flex: 1;
-			width: 100%;
-
-			.myInterestBlocks {
-				display: flex;
-				flex-direction: column;
-				gap: 1rem;
-
-				.eachInterest {
-					// Layout
-					display: flex;
-					flex-direction: row;
-					align-items: center;
-					justify-content: flex-start;
-
-					// Styling
-					padding: 1rem;
-					background-color: var(--card-bg);
-					border: 1px solid var(--card-border);
-					border-radius: 12px;
-					cursor: default;
-					transition: all 0.2s ease-in-out;
-					font-family: "Poppins", sans-serif;
-					text-align: left;
-
-					&:hover {
-						transform: translateY(-2px);
-						background-color: var(--bg-color);
-						border-color: var(--card-border);
-						box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-					}
-
-					.iconWrapper {
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						min-width: 50px;
-						height: 50px;
-						background-color: var(--icon-bg);
-						color: var(--accent-color);
-						border-radius: 10px;
-						margin-right: 1rem;
-						flex-shrink: 0;
-					}
-
-					.textWrapper {
-						h3 {
-							font-size: 1.1rem;
-							font-weight: 700;
-							color: var(--text-primary);
-							margin: 0 0 0.25rem 0;
-							text-transform: uppercase;
-							letter-spacing: 0.5px;
-						}
-
-						p {
-							font-size: 0.9rem;
-							color: var(--text-secondary);
-							margin: 0;
-							line-height: 1.4;
-						}
-					}
-				}
-			}
-		}
-	}
+@media (max-width: 480px) {
+	.aboutMeCSS { margin-top: 3rem; margin-bottom: 2rem; padding: 0.85rem; }
+	.facts { grid-template-columns: 1fr; }
+	.portraitFrame { min-height: 300px; }
 }

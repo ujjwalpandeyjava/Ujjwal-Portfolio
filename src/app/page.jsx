@@ -11,12 +11,14 @@ import ContactServices from '@/components/home/ContactServices';
 import SkillsMarquee from '@/components/home/SkillsMarquee';
 import { Space } from '@mantine/core';
 import PerformanceModal from '@/components/3d/PerformanceModal';
+import HeroActions from '@/components/home/HeroActions';
 
 
 export default function Home() {
   return (
     <div id='main'>
       <GlassIntroSection />
+      <HeroActions />
       <Hero />
       <SkillsMarquee direction={true} skills={skillsData} />
       <AboutMe />
