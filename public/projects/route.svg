@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2f4fd"/>
+      <stop offset="1" stop-color="#c2d9ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#101738" flood-opacity=".22"/>
+    </filter>
+    <linearGradient id="pin" x2="1" y2="1"><stop stop-color="#608aff"/><stop offset="1" stop-color="#0c27aa"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g transform="rotate(-24 320 200)">
+    <path d="M-50 16h316v111H-50M507 216h300v252H507z" fill="#97e7cc"/>
+    <path d="M-80 417Q116 95 274 218T742 10" stroke="#8dbdf5" stroke-width="51" fill="none"/>
+    <path d="M-70 16H710M-70 127H710M-70 216H710M-70 344H710M64-180v760M266-180v760M507-180v760M610-180v760" stroke="white" stroke-width="14" fill="none"/>
+    <path d="M109 216h126q31 0 31-31v-33q0-25 25-25h184q32 0 32 32v141" stroke="#2254dc" stroke-width="10" fill="none"/>
+    <circle cx="109" cy="216" r="16" fill="white" stroke="#2254dc" stroke-width="8"/>
+    <circle cx="507" cy="300" r="14" fill="#2052c2"/>
+    <g transform="translate(507 300) rotate(24)" filter="url(#shadow)">
+      <path d="M0 0Q-57-55-57-96a57 57 0 1 1 114 0Q57-55 0 0" fill="url(#pin)"/>
+      <circle cy="-96" r="21" fill="white"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1c57"/>
+      <stop offset="0.5" stop-color="#2754d9"/>
+      <stop offset="1" stop-color="#6991ff"/>
+    </linearGradient>
+    
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g stroke="#acc4ff" stroke-opacity=".44" fill="none">
+    <path d="M110 0v400M530 0v400M0 72h640M0 328h640" stroke-dasharray="6 5"/>
+    <circle cx="320" cy="200" r="128"/>
+    <ellipse cx="320" cy="200" rx="255" ry="86" transform="rotate(-23 320 200)"/>
+  </g>
+  <circle cx="534" cy="76" r="9" fill="#dbfc4d"/>
+  <text x="315" y="250" font-family="Arial,sans-serif" font-size="145" letter-spacing="-12" font-weight="bold" fill="white" text-anchor="middle">UP</text>
+</svg>

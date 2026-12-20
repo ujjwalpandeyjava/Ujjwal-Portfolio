@@ -25,7 +25,7 @@ const Navbar = () => {
 	useEffect(() => {
 		// Eagerly prefetch primary pages into client cache
 		router.prefetch('/');
-		router.prefetch('/journey');
+		router.prefetch('/projects');
 		router.prefetch('/contact');
 	}, [router]);
 

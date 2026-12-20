@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0ec"/>
+      <stop offset="0.5" stop-color="#ffb9be"/>
+      <stop offset="1" stop-color="#ff939e"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#101738" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g filter="url(#shadow)" transform="rotate(9 320 200)">
+    <path d="M320 143C126 120 260-40 320 143C497-2 415 214 320 143Z" stroke="#c91246" stroke-width="22" fill="none"/>
+    <rect x="204" y="151" width="232" height="177" rx="8" fill="#e6325a"/>
+    <rect x="204" y="156" width="232" height="50" fill="#b21343"/>
+    <rect x="188" y="131" width="264" height="64" rx="7" fill="#ff516c"/>
+    <path d="M295 131h50v197h-50z" fill="#ffdfa0"/>
+    <path d="M295 195h50v11h-50z" fill="#eba45d"/>
+  </g>
+  <path fill="#fff9ed" d="M130 104l7 25 23 7-23 7-7 25-7-25-23-7 23-7zM486 256l10 30 25 8-25 8-10 30-10-30-25-8 25-8z"/>
+</svg>

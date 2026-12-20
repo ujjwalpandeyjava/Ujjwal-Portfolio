@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164240"/>
+      <stop offset="0.5" stop-color="#072e2d"/>
+      <stop offset="1" stop-color="#011f22"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#101738" flood-opacity=".22"/>
+    </filter>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#33655d"/><stop offset="1" stop-color="#061f21"/></linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#62ffa5" stop-opacity=".6"/><stop offset="1" stop-color="#62ffa5" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g stroke="#78ddba" stroke-opacity=".16" fill="none" transform="rotate(-15 320 200)">
+    <ellipse cx="320" cy="200" rx="180" ry="80"/>
+    <ellipse cx="320" cy="200" rx="210" ry="99"/>
+    <ellipse cx="320" cy="200" rx="240" ry="118"/>
+    <ellipse cx="320" cy="200" rx="270" ry="137"/>
+    <ellipse cx="320" cy="200" rx="300" ry="156"/>
+    <ellipse cx="320" cy="200" rx="330" ry="175"/>
+    <ellipse cx="320" cy="200" rx="360" ry="194"/>
+    <ellipse cx="320" cy="200" rx="390" ry="213"/>
+    <ellipse cx="320" cy="200" rx="420" ry="232"/>
+    <ellipse cx="320" cy="200" rx="450" ry="251"/>
+    <ellipse cx="320" cy="200" rx="480" ry="270"/>
+    <ellipse cx="320" cy="200" rx="510" ry="289"/>
+  </g>
+  <g transform="translate(147 85) rotate(-9 170 115)" filter="url(#shadow)">
+    <rect width="344" height="230" rx="22" fill="url(#glass)" stroke="#57877e"/>
+    <g font-family="Arial, sans-serif" fill="white">
+      <text x="27" y="45" font-weight="bold" font-size="24" letter-spacing="-1">Avrydo</text>
+      <text x="27" y="79" fill="#bde2d7" font-size="14">Monthly spending</text>
+      <path d="M28 114H316M28 149H316M28 184H316" stroke="white" stroke-opacity=".13" stroke-dasharray="3 5"/>
+      <path d="M28 177Q64 173 84 143T133 138T187 126T239 106T310 72V204H28Z" fill="url(#light)"/>
+      <path d="M28 177Q64 173 84 143T133 138T187 126T239 106T310 72" fill="none" stroke="#a6ffd3" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="310" cy="72" r="6" fill="#b1ffd8"/>
+    </g>
+  </g>
+  <g transform="translate(411 202) rotate(10 58 58)" filter="url(#shadow)">
+    <rect width="116" height="116" rx="24" fill="#bcffd1"/>
+    <circle cx="58" cy="58" r="31" fill="none" stroke="#7edda8" stroke-width="14"/>
+    <circle cx="58" cy="58" r="31" fill="none" stroke="#063e35" stroke-width="14" stroke-dasharray="136 59" transform="rotate(-90 58 58)"/>
+  </g>
+</svg>

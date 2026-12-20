@@ -1,0 +1,250 @@
+[
+  {
+    "title": "Sabre Payments",
+    "enabled": true,
+    "industry": "Fintech",
+    "description": "An enterprise payment services project with CRM and CMS capabilities for Sabre, my client at Coforge. I worked on Spring Boot microservices, scheduled jobs and web interfaces for card and alternative payments.",
+    "link": null,
+    "image": "/projects/payments.svg",
+    "skills": [
+      "Data visualization",
+      "CRM",
+      "CMS",
+      "Microservices",
+      "Scheduled jobs"
+    ],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "Angular"
+    ]
+  },
+  {
+    "title": "Bitmart News",
+    "enabled": true,
+    "industry": "Publishing",
+    "description": "I worked on both the news site readers use to follow Bitmart updates and the CMS behind it.",
+    "link": null,
+    "image": "/projects/news.svg",
+    "skills": [
+      "Data visualization",
+      "CMS",
+      "Web development"
+    ],
+    "technologies": [
+      "Java",
+      "Spring Boot"
+    ]
+  },
+  {
+    "title": "IntellyMind",
+    "enabled": true,
+    "industry": "Customer support",
+    "description": "I worked on the web CRM and the controls support teams use to manage their customer service chatbot.",
+    "link": "https://www.intellylabs.com/products/intellymind-ai-chat",
+    "image": "/projects/chat.svg",
+    "skills": [
+      "Data visualization",
+      "CRM",
+      "CMS",
+      "AI",
+      "Chatbot controls",
+      "Web development"
+    ],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "Python"
+    ]
+  },
+  {
+    "title": "LyncWyze",
+    "enabled": true,
+    "industry": "Transportation",
+    "description": "Riders choose who to travel with and set a pickup point, destination and time in advance. I worked on the mobile app and web CRM.",
+    "link": "https://apps.apple.com/us/app/lyncwyze/id6744105650",
+    "image": "/projects/route.svg",
+    "skills": [
+      "Data visualization",
+      "Mobile development",
+      "CRM",
+      "CMS",
+      "Web development"
+    ],
+    "technologies": [
+      "Java",
+      "Spring Boot"
+    ]
+  },
+  {
+    "title": "Sirona Healthcare",
+    "enabled": true,
+    "industry": "Healthcare",
+    "description": "I worked on the Salesforce CRM integration for Sirona’s healthcare platform.",
+    "link": null,
+    "image": "/projects/crm.svg",
+    "skills": [
+      "Data visualization",
+      "CRM",
+      "CMS",
+      "Integration"
+    ],
+    "technologies": [
+      "Salesforce",
+      "Java",
+      "Spring Boot"
+    ]
+  },
+  {
+    "title": "Drevita Foundation",
+    "enabled": true,
+    "industry": "Education",
+    "description": "A guide to the foundation’s education programs and national Olympiad, from registration through qualifying and final exams.",
+    "link": "https://drevita.in/",
+    "image": "/projects/books.svg",
+    "skills": [
+      "CMS",
+      "Web development"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Java",
+      "Spring Boot"
+    ]
+  },
+  {
+    "title": "Avrydo",
+    "enabled": true,
+    "industry": "Fintech",
+    "description": "Avrydo brings monthly spending, shared expenses, personal loans and daily work logs into one workspace.",
+    "link": "https://avrydo-test.netlify.app/",
+    "image": "/projects/ledger.svg",
+    "skills": [
+      "Data visualization"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Java",
+      "Spring Boot"
+    ]
+  },
+  {
+    "title": "Gifting Hearts",
+    "enabled": false,
+    "industry": "Retail",
+    "description": "A gift catalog organized by recipient. Shoppers can compare prices, open product pages and place an order through WhatsApp.",
+    "link": "https://gifting-hearts.netlify.app/",
+    "image": "/projects/gift.svg",
+    "skills": [
+      "Web development"
+    ],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "title": "IPQuad Partners",
+    "enabled": false,
+    "industry": "Legal services",
+    "description": "I built the first version of this intellectual property firm’s website. The live site has changed substantially since my contribution.",
+    "link": "https://ipquad.com/",
+    "image": "/projects/legal.svg",
+    "skills": [
+      "Web development"
+    ],
+    "technologies": []
+  },
+  {
+    "title": "Voice of My Love",
+    "enabled": false,
+    "industry": "Interactive media",
+    "description": "A personal audio player with a playlist of voice recordings, track selection and playback controls.",
+    "link": "https://voice-of-my-love.netlify.app/",
+    "image": "/projects/audio.svg",
+    "skills": [
+      "Audio playback"
+    ],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "title": "Ujjwal Pandey",
+    "enabled": true,
+    "industry": "Technology",
+    "description": "My engineering portfolio brings together a career timeline, an interactive 3D skills explorer and a contact form.",
+    "link": "https://ujjwal-pandey.netlify.app/",
+    "image": "/projects/portfolio.svg",
+    "skills": [
+      "3D graphics",
+      "Web development"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Three.js",
+      "GSAP"
+    ]
+  },
+  {
+    "title": "LendingPro",
+    "enabled": true,
+    "industry": "Fintech",
+    "description": "A borrower’s guide to personal loans, explaining registration, identity checks, loan amounts and repayment.",
+    "link": "https://lats-web.netlify.app/",
+    "image": "/projects/loans.svg",
+    "skills": [
+      "Web development"
+    ],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "title": "OneTap AI Solutions",
+    "enabled": false,
+    "industry": "Technology",
+    "description": "A site for teams planning an AI product, with service comparisons, a development roadmap and consultation requests.",
+    "link": "https://onetapaisolutions.com/",
+    "image": "/projects/ai.svg",
+    "skills": [
+      "Web development"
+    ],
+    "technologies": [
+      "Python"
+    ]
+  },
+  {
+    "title": "Vibrant Healthcare",
+    "enabled": true,
+    "industry": "Healthcare",
+    "description": "A catalog where clinics can explore imaging equipment, find replacement parts and request maintenance or repairs.",
+    "link": "https://vibrant-healthcare.netlify.app/",
+    "image": "/projects/pulse.svg",
+    "skills": [],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "title": "Stellar X",
+    "enabled": true,
+    "industry": "Interactive media",
+    "description": "A journey through space that takes visitors from a view of Earth through a portal into a 3D world.",
+    "link": "https://space-tec.netlify.app/",
+    "image": "/projects/orbit.svg",
+    "skills": [
+      "3D graphics"
+    ],
+    "technologies": [
+      "Next.js",
+      "React"
+    ]
+  }
+]

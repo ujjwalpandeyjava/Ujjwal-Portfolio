@@ -10,7 +10,7 @@ export default function HeroActions() {
 				<p>Five years in full-stack systems and microservices. Master’s in AI/ML, now focused on practical AI engineering.</p>
 			</div>
 			<nav className={styles.links} aria-label="Featured links">
-			<a className={styles.workLink} href="/journey">Explore My Work</a>
+			<Link className={styles.workLink} href="/projects">Explore My Work</Link>
 			<Link
 				className={styles.resumeLink}
 				target="_blank"

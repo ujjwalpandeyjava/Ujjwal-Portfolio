@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#271533"/>
+      <stop offset="0.5" stop-color="#691d53"/>
+      <stop offset="1" stop-color="#ca446c"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="50" y1="200" x2="600" y2="200"><stop stop-color="#ff7393"/><stop offset=".52" stop-color="#ffddd6"/><stop offset="1" stop-color="#ff989b"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <g stroke="url(#wave)" stroke-width="9" stroke-linecap="round">
+    <path d="M56 192v16"/>
+    <path d="M72 182v36"/>
+    <path d="M88 171v58"/>
+    <path d="M104 178v44"/>
+    <path d="M120 191v18"/>
+    <path d="M136 166v68"/>
+    <path d="M152 149v102"/>
+    <path d="M168 132v136"/>
+    <path d="M184 161v78"/>
+    <path d="M200 184v32"/>
+    <path d="M216 173v54"/>
+    <path d="M232 136v128"/>
+    <path d="M248 107v186"/>
+    <path d="M264 75v250"/>
+    <path d="M280 113v174"/>
+    <path d="M296 146v108"/>
+    <path d="M312 173v54"/>
+    <path d="M328 161v78"/>
+    <path d="M344 134v132"/>
+    <path d="M360 165v70"/>
+    <path d="M376 181v38"/>
+    <path d="M392 159v82"/>
+    <path d="M408 111v178"/>
+    <path d="M424 94v212"/>
+    <path d="M440 129v142"/>
+    <path d="M456 162v76"/>
+    <path d="M472 144v112"/>
+    <path d="M488 130v140"/>
+    <path d="M504 156v88"/>
+    <path d="M520 185v30"/>
+    <path d="M536 190v20"/>
+    <path d="M552 168v64"/>
+    <path d="M568 181v38"/>
+    <path d="M584 193v14"/>
+  </g>
+</svg>

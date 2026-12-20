@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06252f"/>
+      <stop offset="0.5" stop-color="#006773"/>
+      <stop offset="1" stop-color="#00a39d"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0h32" stroke="#80fff0" stroke-opacity=".24" fill="none"/></pattern>
+    <linearGradient id="cross" x2=".7" y2="1"><stop stop-color="#c6ffff"/><stop offset="1" stop-color="#03c9bb" stop-opacity=".2"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v400H0z"/>
+  <path d="M273 60h94v93h93v94h-93v93h-94v-93h-93v-94h93z" fill="url(#cross)" stroke="#b3fff0" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M0 213h205l22-26 31 47 38-118 43 170 33-93 19 20h249" fill="none" stroke="#e4fff8" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="497" cy="213" r="15" fill="#a7ffe9" fill-opacity=".5"/><circle cx="497" cy="213" r="7" fill="white"/>
+</svg>
