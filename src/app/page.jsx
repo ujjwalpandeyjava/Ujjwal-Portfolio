@@ -9,6 +9,7 @@ import Skills, { skillsData } from '@/components/home/skills';
 import Journey from '@/components/home/Journey';
 import ContactServices from '@/components/home/ContactServices';
 import SkillsMarquee from '@/components/home/SkillsMarquee';
+import SkillsOverview from '@/components/home/SkillsOverview';
 import { Space } from '@mantine/core';
 import PerformanceModal from '@/components/3d/PerformanceModal';
 import HeroActions from '@/components/home/HeroActions';
@@ -22,7 +23,7 @@ export default function Home() {
       <Hero />
       <SkillsMarquee direction={true} skills={skillsData} />
       <AboutMe />
-      <SkillsMarquee direction={false} skills={skillsData} />
+      <SkillsOverview />
       <Space h={60} />
       {/* <WhatICanDo /> */}
       <Journey />
